@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task Manager</title>
+    <meta name="description" content="A simple, accessible task manager web app — add, delete, and mark tasks as completed." />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div>
+                <h1 class="site-title">Task Manager</h1>
+                <p class="lead">Add, complete, and remove tasks — accessible and responsive.</p>
+            </div>
+
+            <div class="header-actions">
+                <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" aria-label="Toggle theme" title="Toggle theme">🌙 <span class="visually-hidden">Toggle theme</span></button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container" id="main" tabindex="-1">
+        <section aria-labelledby="task-heading" class="task-app">
+            <h2 id="task-heading">Your Tasks</h2>
+
+            <form id="task-form" class="task-form" aria-describedby="form-help">
+                <label for="task-input" class="visually-hidden">New task</label>
+                <input
+                    id="task-input"
+                    class="task-input"
+                    type="text"
+                    name="task"
+                    placeholder="Add a new task (press Enter to add)"
+                    autocomplete="off"
+                    aria-required="true"
+                />
+                <button type="submit" class="btn btn-primary" id="add-btn">Add</button>
+                <p id="form-help" class="form-help">Tip: Use the input above and press Enter or click Add.</p>
+            </form>
+
+            <div class="filters" role="toolbar" aria-label="Filter tasks">
+                <button type="button" class="filter-btn" data-filter="all" id="filter-all" aria-pressed="true">All</button>
+                <button type="button" class="filter-btn" data-filter="active" id="filter-active" aria-pressed="false">Pending</button>
+                <button type="button" class="filter-btn" data-filter="completed" id="filter-completed" aria-pressed="false">Completed</button>
+            </div>
+
+            <div class="tasks-wrap">
+                <ul id="task-list" class="task-list" aria-labelledby="task-heading"></ul>
+
+                <div id="empty-state" class="empty-state" aria-live="polite">No tasks yet — add your first task.</div>
+            </div>
+
+            <div id="announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; <span id="year"></span> Task Manager — built accessibly.</p>
+        </div>
+    </footer>
+
+    <script src="script.js" defer></script>
+</body>
+</html>
